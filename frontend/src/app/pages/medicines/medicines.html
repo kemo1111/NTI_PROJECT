@@ -1,0 +1,48 @@
+<div class="custom-container">
+  <div class="page-header">
+    <h1 class="page-title">مخزن الأدوية</h1>
+    <a routerLink="/categories" class="nav-link">العودة إلى الأقسام</a>
+  </div>
+
+  <!-- فورم الإضافة -->
+  <form (ngSubmit)="addMedicine()" class="custom-form">
+    <div class="input-group">
+      <input type="text" name="name" [(ngModel)]="medicine.name" placeholder="اسم الدواء" required>
+      <input type="text" name="description" [(ngModel)]="medicine.description" placeholder="الوصف" required>
+      <input type="number" name="stockQuantity" [(ngModel)]="medicine.stockQuantity" placeholder="الكمية" required>
+      <input type="number" name="price" [(ngModel)]="medicine.price" placeholder="السعر" required>
+      <select name="type" [(ngModel)]="medicine.type" required>
+        <option value="Tablets">أقراص</option>
+        <option value="Syrup">شراب</option>
+        <option value="Injection">حقن</option>
+      </select>
+    </div>
+    <button type="submit" class="submit-btn">إضافة الدواء للمخزن</button>
+  </form>
+
+  <!-- جدول العرض -->
+  <table class="custom-table">
+    <thead>
+      <tr>
+        <th>الاسم</th>
+        <th>الوصف</th>
+        <th>الكمية</th>
+        <th>السعر</th>
+        <th>النوع</th>
+        <th>إجراءات</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let med of medicines">
+        <td><strong>{{ med.name }}</strong></td>
+        <td>{{ med.description }}</td>
+        <td><span class="qty-badge">{{ med.stockQuantity }}</span></td>
+        <td>{{ med.price }} ج.م</td>
+        <td>{{ med.type }}</td>
+        <td>
+          <button (click)="deleteMedicine(med._id!)" class="delete-btn">حذف</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>

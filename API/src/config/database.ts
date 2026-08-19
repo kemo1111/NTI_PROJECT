@@ -1,12 +1,8 @@
 import mongoose from "mongoose";
 
+export async function connectToDatabase(mongoUri: string): Promise<void> {
 
-export async function connectToDatabase (mongoUri: string): Promise<void> {
+  await mongoose.connect(mongoUri);
 
-
-    await mongoose.connect(mongoUri);
-
-    
-    console.log("MongoDB connected");
+  console.log("MongoDB connected");
 }
-

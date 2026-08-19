@@ -1,0 +1,45 @@
+<div class="custom-container">
+  <div class="page-header">
+    <h1 class="page-title">إدارة الأقسام</h1>
+    <a routerLink="/medicines" class="nav-link">الذهاب إلى مخزن الأدوية</a>
+  </div>
+
+  <!-- فورم الإضافة -->
+  <form (ngSubmit)="addCategory()" class="custom-form">
+    <div class="input-group">
+      <input type="text" name="title" [(ngModel)]="category.title" placeholder="اسم القسم" required>
+      <input type="text" name="description" [(ngModel)]="category.description" placeholder="وصف القسم" required>
+    </div>
+    <div class="checkbox-group">
+      <label>
+        <input type="checkbox" name="active" [(ngModel)]="category.active">
+        تفعيل القسم
+      </label>
+    </div>
+    <button type="submit" class="submit-btn">إضافة القسم للمخزن</button>
+  </form>
+
+  <!-- جدول العرض -->
+  <table class="custom-table">
+    <thead>
+      <tr>
+        <th>اسم القسم</th>
+        <th>الوصف</th>
+        <th>الحالة</th>
+        <th>إجراءات</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let cat of categories">
+        <td><strong>{{ cat.title }}</strong></td>
+        <td>{{ cat.description }}</td>
+        <td>
+          <span class="status-badge" [class.active]="cat.active">{{ cat.active ? 'نشط' : 'غير نشط' }}</span>
+        </td>
+        <td>
+          <button (click)="deleteCategory(cat._id!)" class="delete-btn">حذف</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
